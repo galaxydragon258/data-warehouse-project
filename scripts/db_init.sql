@@ -1,0 +1,18 @@
+USE master;
+
+--CREATE DATABASE 
+
+CREATE DATABASE DataWarehouse;
+
+
+--USE DATABASE 
+USE DataWarehouse;
+
+
+--CREATE SCHEMA BRONZE,SILVER,GOLD
+
+CREATE SCHEMA bronze;
+GO
+CREATE SCHEMA silver;
+GO
+CREATE SCHEMA gold;
