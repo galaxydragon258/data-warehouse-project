@@ -1,0 +1,27 @@
+INSERT INTO Silver.erp_CUST_AZ12(
+cid,
+bdate,
+gen
+
+)
+
+SELECT
+CASE 
+	WHEN CID LIKE 'NAS%'
+		THEN SUBSTRING(CID,4,LEN(CID))
+	ELSE CID
+END AS cid,
+CASE 
+	WHEN BDATE > GETDATE()
+		THEN NULL
+	ELSE BDATE
+END as bdate,
+CASE 
+	WHEN UPPER(TRIM(GEN)) IN ('F','Female') THEN 'Female'
+	WHEN UPPER(TRIM(GEN)) IN ('M','Male') THEN 'Male'
+	ELSE 'n/a'
+END AS gen
+FROM Bronze.erp_CUST_AZ12
+
+
+
